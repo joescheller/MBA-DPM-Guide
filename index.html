@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MBA DPM Studien-Guide | Leuphana Universität Lüneburg</title>
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -12,1010 +11,556 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
           },
           colors: {
             leuphana: {
               50: '#f0f5fa',
               100: '#e1ebf5',
-              200: '#c7daec',
-              300: '#9ec0e0',
-              400: '#6e9ecf',
-              500: '#497ebd',
-              600: '#3562a0',
-              700: '#2a4d82',
-              800: '#24416c',
-              900: '#1f3659',
-              950: '#14233b',
+              500: '#1f5a8a',
+              600: '#16466e',
+              700: '#103554',
+              900: '#0a2136',
             }
           }
         }
       }
-    }
+    };
   </script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    /* Sanfte Scrollbars für Dashboard-Feeling */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    .dark ::-webkit-scrollbar-thumb { background: #475569; }
-    /* Glassmorphism Toast & Modal Transitions */
-    .fade-in { animation: fadeIn 0.2s ease-out forwards; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-leuphana-200 dark:selection:bg-leuphana-800">
-
-  <!-- Haupt-Container -->
-  <div class="min-h-screen flex flex-col lg:flex-row">
-
-    <!-- Mobile Top Bar -->
-    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-      <div class="flex items-center gap-2.5">
-        <button id="mobileMenuBtn" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Menü öffnen">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-        <div>
-          <span class="font-bold text-leuphana-800 dark:text-leuphana-300 tracking-tight text-sm block leading-none">MBA DPM Guide</span>
-          <span class="text-[11px] text-slate-500 dark:text-slate-400">Leuphana Lüneburg</span>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-leuphana-500 selection:text-white">
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Menü öffnen">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="w-9 h-9 rounded-xl bg-leuphana-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">DPM</div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">MBA Digital Production Management</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Leuphana · Studien-Guide &amp; CP-Tracker</p>
+          </div>
         </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="mobileNotifBell" class="relative p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Benachrichtigungen">
-          <i data-lucide="bell" class="w-5 h-5"></i>
-          <span id="mobileNotifBadge" class="hidden absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
-        </button>
-        <button id="mobileThemeToggle" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Design umschalten">
-          <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
-          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
-        </button>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div id="countdownBadge" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-leuphana-50 dark:bg-leuphana-900/50 text-leuphana-700 dark:text-leuphana-200 text-xs font-medium border border-leuphana-200/70 dark:border-leuphana-700/60">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="countdownText">Start: 02.04.2027</span>
+          </div>
+          <button id="notifQuickBtn" class="relative p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Benachrichtigungen">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0h6z"/></svg>
+            <span id="unreadDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
+          </button>
+          <button id="themeToggleBtn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Dark/Light Mode">
+            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-13.66l-.7.7M4.04 19.96l-.7.7M21 12h-1M4 12H3m16.96 7.96l-.7-.7M4.74 4.74l-.7-.7M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- Sidebar Backdrop (Mobile) -->
-    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
-
-    <!-- Seitliche Navigation (Sidebar) -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
-      <!-- Branding -->
-      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-leuphana-700 to-leuphana-900 flex items-center justify-center text-white shadow-sm">
-            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h1 class="font-bold text-slate-900 dark:text-white leading-tight text-base">MBA DPM</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Leuphana Universität</p>
-          </div>
-        </div>
-        <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Navigationslinks -->
-      <nav class="flex-1 overflow-y-auto p-3 space-y-1">
-        <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-leuphana-50 text-leuphana-800 dark:bg-leuphana-900/40 dark:text-leuphana-200">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          <span>Dashboard & Übersicht</span>
-        </button>
-        <button data-tab="schedule" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70">
-          <i data-lucide="calendar-days" class="w-4 h-4"></i>
-          <span>Zeitplan & Termine</span>
-          <span id="sidebarScheduleCount" class="ml-auto text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">66</span>
-        </button>
-        <button data-tab="modules" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-          <span>Module & Inhalte</span>
-        </button>
-        <button data-tab="files" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70">
-          <i data-lucide="folder-up" class="w-4 h-4"></i>
-          <span>Dokumente & Dateien</span>
-          <span id="sidebarFileCount" class="ml-auto text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">0</span>
-        </button>
-        <button data-tab="finances" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70">
-          <i data-lucide="calculator" class="w-4 h-4"></i>
-          <span>Kosten & CP-Delta</span>
-        </button>
-        <button data-tab="reminders" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70">
-          <i data-lucide="bell-ring" class="w-4 h-4"></i>
-          <span>Erinnerungen</span>
-          <span id="sidebarNotifCount" class="ml-auto text-xs bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded-full hidden">0</span>
-        </button>
-      </nav>
-
-      <!-- Mini-Kontakt / Studiengangskoordination -->
-      <div class="p-4 m-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Studienkoordination</p>
-        <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Ulrike Kahlfeldt</p>
-        <a href="mailto:dpm@leuphana.de" class="text-xs text-leuphana-700 dark:text-leuphana-400 hover:underline flex items-center gap-1.5 mt-1">
-          <i data-lucide="mail" class="w-3.5 h-3.5"></i> dpm@leuphana.de
-        </a>
-        <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
-          <i data-lucide="phone" class="w-3.5 h-3.5"></i> 04131.677-1867
-        </p>
-      </div>
-
-      <!-- Footer Controls (Desktop) -->
-      <div class="p-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <button id="themeToggle" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors w-full">
-          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-          <span class="dark:hidden">Dark Mode aktivieren</span>
-          <span class="hidden dark:inline">Light Mode aktivieren</span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Hauptinhalt -->
-    <main class="flex-1 min-w-0">
-      <!-- Desktop Top Bar -->
-      <div class="hidden lg:flex items-center justify-between px-8 py-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800 sticky top-0 z-20">
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-6">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white dark:bg-slate-900 border-r lg:border border-slate-200 dark:border-slate-800 lg:rounded-2xl p-4 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0 h-full lg:h-fit lg:sticky lg:top-24">
         <div>
-          <h2 id="pageTitle" class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">Dashboard & Übersicht</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Digital Production Management • Berufsbegleitend (Start: April 2027)</p>
+          <div class="flex items-center justify-between lg:hidden mb-4">
+            <span class="font-semibold text-sm">Navigation</span>
+            <button id="closeSidebarBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+          </div>
+          <nav class="space-y-1" id="navList">
+            <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
+            <button data-tab="schedule" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
+            <button data-tab="modules" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
+            <button data-tab="files" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
+            <button data-tab="calculator" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
+            <button data-tab="notifications" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
+          </nav>
         </div>
-        <div class="flex items-center gap-3">
-          <button id="desktopNotifBell" class="relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="Erinnerungen & Benachrichtigungen">
-            <i data-lucide="bell" class="w-4 h-4"></i>
-            <span id="desktopNotifBadge" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-rose-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
-          </button>
-          <div class="h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-leuphana-100 dark:bg-leuphana-900 text-leuphana-800 dark:text-leuphana-200 flex items-center justify-center font-semibold text-sm">
-              JS
-            </div>
-            <div class="text-left">
-              <p class="text-sm font-semibold leading-none">Joe Scheller</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">MBA DPM Studierender</p>
-            </div>
-          </div>
+        <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 space-y-1.5">
+          <div class="flex justify-between"><span>Ziel-Gesamt:</span><span class="font-semibold text-slate-700 dark:text-slate-200">300 CP</span></div>
+          <div class="flex justify-between"><span>Module erledigt:</span><span id="sidebarDoneCount" class="font-semibold text-emerald-600 dark:text-emerald-400">0 / 10</span></div>
+          <div class="flex justify-between"><span>Offene Kosten:</span><span id="sidebarOpenCost" class="font-semibold text-leuphana-600 dark:text-leuphana-400">0 €</span></div>
         </div>
-      </div>
+      </aside>
 
-      <!-- Content Wrapper -->
-      <div class="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+      <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-950/50 z-40 hidden lg:hidden"></div>
 
-        <!-- ======================= TAB 1: DASHBOARD ======================= -->
-        <section id="tab-dashboard" class="tab-content space-y-6 fade-in">
-          <!-- Begrüßungs-Banner & Fortschritt -->
-          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-leuphana-800 via-leuphana-900 to-slate-900 text-white p-6 sm:p-8 shadow-lg">
-            <div class="absolute right-0 top-0 -mt-8 -mr-8 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div class="space-y-2 max-w-2xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur text-xs font-medium text-leuphana-100">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  Willkommen zurück, Joe!
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">Dein Weg zum Master of Business Administration</h3>
-                <p class="text-sm text-leuphana-100/90">
-                  Hier findest du alle Termine, Module, Dateien und deine CP-Delta-Planung für den <strong>MBA Digital Production Management</strong> auf einen Blick.
-                </p>
-              </div>
-              <!-- Countdown Box -->
-              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 min-w-[260px]">
-                <p class="text-xs uppercase tracking-wider text-leuphana-200 font-semibold flex items-center gap-1.5">
-                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> Nächster Termin
-                </p>
-                <p id="nextEventTitle" class="text-sm font-semibold mt-1 line-clamp-2">MBA DPM Auftakt (F3 KickOff)</p>
-                <p id="nextEventDate" class="text-xs text-leuphana-200 mt-0.5">02.04.2027 • 15:00 Uhr (Online)</p>
-                <div id="countdownDisplay" class="grid grid-cols-4 gap-2 mt-3 text-center">
-                  <div class="bg-slate-900/40 rounded-lg py-1.5">
-                    <span id="cd-days" class="text-lg font-bold block leading-none">--</span>
-                    <span class="text-[10px] text-leuphana-200">Tage</span>
-                  </div>
-                  <div class="bg-slate-900/40 rounded-lg py-1.5">
-                    <span id="cd-hours" class="text-lg font-bold block leading-none">--</span>
-                    <span class="text-[10px] text-leuphana-200">Std</span>
-                  </div>
-                  <div class="bg-slate-900/40 rounded-lg py-1.5">
-                    <span id="cd-mins" class="text-lg font-bold block leading-none">--</span>
-                    <span class="text-[10px] text-leuphana-200">Min</span>
-                  </div>
-                  <div class="bg-slate-900/40 rounded-lg py-1.5">
-                    <span id="cd-secs" class="text-lg font-bold block leading-none">--</span>
-                    <span class="text-[10px] text-leuphana-200">Sek</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Fortschrittsbalken -->
-            <div class="relative z-10 mt-6 pt-5 border-t border-white/10">
-              <div class="flex items-center justify-between text-xs mb-2">
-                <span class="text-leuphana-100 font-medium">Studienfortschritt (erledigte Termine)</span>
-                <span id="dashboardProgressText" class="font-bold">0 / 66 (0%)</span>
-              </div>
-              <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
-                <div id="dashboardProgressBar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- KPI Karten -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Offene Termine</span>
-                <span class="p-2 rounded-xl bg-leuphana-50 dark:bg-leuphana-900/40 text-leuphana-700 dark:text-leuphana-300">
-                  <i data-lucide="calendar" class="w-4 h-4"></i>
-                </span>
-              </div>
-              <p id="kpiOpenEvents" class="text-2xl font-bold mt-2">66</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Bis Mai 2028 geplant</p>
-            </div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Klausuren & Abgaben</span>
-                <span class="p-2 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400">
-                  <i data-lucide="file-warning" class="w-4 h-4"></i>
-                </span>
-              </div>
-              <p id="kpiDeadlines" class="text-2xl font-bold mt-2">10</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Erst-/Zweittermine & Moodle</p>
-            </div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Aktuelle CP-Planung</span>
-                <span class="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
-                  <i data-lucide="award" class="w-4 h-4"></i>
-                </span>
-              </div>
-              <p id="kpiTotalCP" class="text-2xl font-bold mt-2">300 CP</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ziel erreicht (Master-Reife)</p>
-            </div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Gespeicherte Dateien</span>
-                <span class="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
-                  <i data-lucide="folder" class="w-4 h-4"></i>
-                </span>
-              </div>
-              <p id="kpiFiles" class="text-2xl font-bold mt-2">0</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Lokal im Browser gesichert</p>
-            </div>
-          </div>
-
-          <!-- 2-Spalten-Bereich: Deadlines + Erinnerungs-Box -->
-          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-            <!-- Wichtige Deadlines & Klausuren -->
-            <div class="xl:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
-              <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <div>
-                  <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i data-lucide="alert-circle" class="w-4 h-4 text-rose-500"></i>
-                    Wichtige Deadlines & Klausuren
-                  </h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Prüfungen und Moodle-Abgaben im Überblick</p>
-                </div>
-                <button onclick="switchTab('schedule')" class="text-xs font-medium text-leuphana-700 dark:text-leuphana-400 hover:underline">Alle Termine →</button>
-              </div>
-              <div id="dashboardDeadlinesList" class="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[380px] overflow-y-auto">
-                <!-- Dynamisch befüllt -->
-              </div>
-            </div>
-
-            <!-- Schneller Erinnerungs- & Mitteilungs-Bereich -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 flex flex-col justify-between gap-4">
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 space-y-6">
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel fade-in space-y-6">
+          <div class="rounded-2xl bg-gradient-to-br from-leuphana-700 via-leuphana-600 to-slate-900 text-white p-6 shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <div class="flex items-center justify-between mb-3">
-                  <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i data-lucide="bell-ring" class="w-4 h-4 text-leuphana-600 dark:text-leuphana-400"></i>
-                    Benachrichtigungen
-                  </h3>
-                  <span id="notifStatusBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Prüfe...</span>
-                </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
-                  Aktiviere Browser-Benachrichtigungen, um rechtzeitig vor Klausuren, Abgaben und Präsenzwochenenden erinnert zu werden.
-                </p>
-                <div class="flex flex-col sm:flex-row xl:flex-col gap-2">
-                  <button id="enableNotifBtn" class="w-full py-2.5 px-4 rounded-xl bg-leuphana-700 hover:bg-leuphana-800 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm">
-                    <i data-lucide="bell" class="w-3.5 h-3.5"></i> Benachrichtigungen aktivieren
-                  </button>
-                  <button id="testNotifBtn" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors flex items-center justify-center gap-2">
-                    <i data-lucide="send" class="w-3.5 h-3.5"></i> Test-Benachrichtigung senden
-                  </button>
-                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white/15 mb-2">Studienstart: 02.04.2027</span>
+                <h2 class="text-2xl font-bold tracking-tight">Willkommen im MBA DPM Guide</h2>
+                <p class="text-sm text-leuphana-100 mt-1 max-w-2xl">Alle Termine, Module, Dateien, Erinnerungen sowie dein live synchronisierter CP-Delta- &amp; Kosten-Tracker an einem Ort.</p>
               </div>
+              <div class="bg-white/10 backdrop-blur rounded-xl p-4 min-w-[210px] border border-white/15">
+                <div class="text-xs text-leuphana-100">Countdown zum Auftakt</div>
+                <div id="heroCountdown" class="text-2xl font-bold mt-0.5">-- Tage</div>
+                <div class="text-xs text-leuphana-200 mt-1">SoSe 2027 · Berufsbegleitend</div>
+              </div>
+            </div>
+          </div>
 
-              <!-- Bewerbungs- & Vorbereitungs-Hinweis -->
-              <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60">
-                <p class="text-xs font-semibold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
-                  <i data-lucide="info" class="w-3.5 h-3.5"></i> Aktuelle Meilensteine (Anfang 2027)
-                </p>
-                <ul class="text-xs text-amber-900/80 dark:text-amber-200/80 mt-2 space-y-1.5 list-disc list-inside">
-                  <li><strong>15.01.2027:</strong> Bewerbungsfrist</li>
-                  <li><strong>27.01.2027:</strong> Start BWL-Grundlagenkurs (Online)</li>
-                  <li><strong>24.02.2027:</strong> Englischgespräch (11:40–12:00 Uhr)</li>
-                </ul>
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">CP Vorhanden / Anrechenbar</div>
+              <div id="kpiCpHave" class="text-2xl font-bold mt-1 text-emerald-600 dark:text-emerald-400">210 CP</div>
+              <div id="kpiCpMissing" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Noch offen bis 300 CP: 90 CP</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Bereits bezahlt / erledigt</div>
+              <div id="kpiCostPaid" class="text-2xl font-bold mt-1 text-slate-900 dark:text-white">0 €</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Aus markierten Bausteinen</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Noch offen / geplant</div>
+              <div id="kpiCostOpen" class="text-2xl font-bold mt-1 text-leuphana-600 dark:text-leuphana-400">0 €</div>
+              <div id="kpiCostNote" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Inkl. Semesterbeiträge</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Modul-Fortschritt</div>
+              <div id="kpiModuleProgress" class="text-2xl font-bold mt-1">0%</div>
+              <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div id="kpiModuleBar" class="h-full bg-leuphana-600 rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
+            </div>
+          </div>
+
+          <!-- Compact Comparison Box -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-base">Nächste Termine &amp; Deadlines</h3>
+                <button onclick="switchTab('schedule')" class="text-xs font-medium text-leuphana-600 dark:text-leuphana-400 hover:underline">Alle anzeigen →</button>
+              </div>
+              <div id="dashUpcomingList" class="space-y-2.5"></div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-base">CP- &amp; Kosten-Status (Schnellblick)</h3>
+                <button onclick="switchTab('calculator')" class="text-xs font-medium text-leuphana-600 dark:text-leuphana-400 hover:underline">Rechner öffnen →</button>
+              </div>
+              <div id="dashCpSummary" class="space-y-3 text-sm"></div>
             </div>
           </div>
         </section>
 
-        <!-- ======================= TAB 2: ZEITPLAN & TERMINE ======================= -->
-        <section id="tab-schedule" class="tab-content hidden space-y-5 fade-in">
-          <!-- Steuerleiste: Suche, Filter & Ansicht -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-              <div class="relative flex-1 max-w-md">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input id="scheduleSearch" type="text" placeholder="Modul, Thema oder Ort suchen..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-leuphana-500">
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="viewListBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-leuphana-700 text-white flex items-center gap-1.5">
-                  <i data-lucide="list" class="w-3.5 h-3.5"></i> Liste
-                </button>
-                <button id="viewCalBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5">
-                  <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i> Monatsansicht
-                </button>
-              </div>
+        <!-- TAB 2: SCHEDULE -->
+        <section id="tab-schedule" class="tab-panel hidden fade-in space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold">Zeitplan &amp; Termine</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Hake erledigte Meilensteine ab – dein Status wird lokal gespeichert.</p>
             </div>
-            <!-- Filter Pills -->
             <div class="flex flex-wrap gap-2">
-              <button data-filter="all" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-leuphana-800 text-white transition-colors">Alle</button>
-              <button data-filter="online" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Online</button>
-              <button data-filter="praesenz" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Präsenz</button>
-              <button data-filter="klausur" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Klausuren</button>
-              <button data-filter="abgabe" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Abgaben (Moodle)</button>
-            </div>
-          </div>
-
-          <!-- Listenansicht -->
-          <div id="scheduleListView" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    <th class="py-3.5 px-4 w-10 text-center">Erledigt</th>
-                    <th class="py-3.5 px-4">Datum & Zeit</th>
-                    <th class="py-3.5 px-4">Veranstaltung / Titel</th>
-                    <th class="py-3.5 px-4">Format / Ort</th>
-                    <th class="py-3.5 px-4 text-right">Erinnerung</th>
-                  </tr>
-                </thead>
-                <tbody id="scheduleTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
-                  <!-- Dynamisch befüllt -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Monats-/Kalenderansicht -->
-          <div id="scheduleCalendarView" class="hidden space-y-6">
-            <!-- Dynamisch nach Monaten gruppiert -->
-          </div>
-        </section>
-
-        <!-- ======================= TAB 3: MODULE & INHALTE ======================= -->
-        <section id="tab-modules" class="tab-content hidden space-y-6 fade-in">
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <h3 class="font-bold text-slate-900 dark:text-white text-lg">Curriculum: MBA Digital Production Management</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              6 Fachmodule (F1–F6) und 3 Komplementärmodule (K1–K3). Alle Module können im Blended-Learning-Format (Online & Wochenend-Präsenz) absolviert werden.
-            </p>
-          </div>
-          <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-            <!-- Dynamisch befüllt -->
-          </div>
-        </section>
-
-        <!-- ======================= TAB 4: DOKUMENTE & DATEIEN ======================= -->
-        <section id="tab-files" class="tab-content hidden space-y-6 fade-in">
-          <!-- Upload-Bereich -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-              <div>
-                <h3 class="font-bold text-slate-900 dark:text-white text-lg">Dateien & Skripte hochladen</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Alle Dateien werden sicher lokal in deinem Browser (IndexedDB) gespeichert.</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <label for="fileModuleSelect" class="text-xs font-medium text-slate-600 dark:text-slate-300">Modul:</label>
-                <select id="fileModuleSelect" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-leuphana-500">
-                  <option value="Allgemein / CP-Delta">Allgemein / CP-Delta</option>
-                  <option value="F1 DPM">F1 DPM – General Management I</option>
-                  <option value="F2 DPM">F2 DPM – General Management II</option>
-                  <option value="F3 DPM">F3 DPM – Smart Factory</option>
-                  <option value="F4 DPM">F4 DPM – Efficient Production</option>
-                  <option value="F5 DPM">F5 DPM – SCM & Logistik</option>
-                  <option value="F6 DPM">F6 DPM – Data Based Assessment</option>
-                  <option value="K1 DPM">K1 DPM – Leadership</option>
-                  <option value="K2 DPM">K2 DPM – Digitale Transformation</option>
-                  <option value="K3 DPM">K3 DPM – Gesellschaft & Verantwortung</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Drag & Drop Zone -->
-            <div id="dropZone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center hover:border-leuphana-500 dark:hover:border-leuphana-400 hover:bg-leuphana-50/40 dark:hover:bg-leuphana-900/10 transition-all cursor-pointer">
-              <input id="fileInput" type="file" multiple class="hidden" />
-              <div class="w-12 h-12 rounded-2xl bg-leuphana-50 dark:bg-leuphana-900/40 text-leuphana-700 dark:text-leuphana-300 flex items-center justify-center mx-auto mb-3">
-                <i data-lucide="upload-cloud" class="w-6 h-6"></i>
-              </div>
-              <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Dateien hierher ziehen oder klicken zum Auswählen</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">PDFs, Skripte, Präsentationen, Notizen (empfohlen bis 15 MB pro Datei)</p>
-            </div>
-          </div>
-
-          <!-- Dateiliste -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h4 class="font-bold text-slate-900 dark:text-white text-sm">Gespeicherte Dokumente</h4>
-              <select id="fileFilterSelect" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium">
-                <option value="all">Alle Module anzeigen</option>
-                <option value="Allgemein / CP-Delta">Allgemein / CP-Delta</option>
-                <option value="F1 DPM">F1 DPM</option>
-                <option value="F2 DPM">F2 DPM</option>
-                <option value="F3 DPM">F3 DPM</option>
-                <option value="F4 DPM">F4 DPM</option>
-                <option value="F5 DPM">F5 DPM</option>
-                <option value="F6 DPM">F6 DPM</option>
-                <option value="K1 DPM">K1 DPM</option>
-                <option value="K2 DPM">K2 DPM</option>
-                <option value="K3 DPM">K3 DPM</option>
+              <input id="scheduleSearch" type="text" placeholder="Termin suchen..." class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-leuphana-500" />
+              <select id="scheduleFilter" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none">
+                <option value="all">Alle Typen</option>
+                <option value="Präsenz">Präsenz</option>
+                <option value="Online">Online</option>
+                <option value="Klausur">Klausur</option>
+                <option value="Abgabe">Abgabe</option>
               </select>
             </div>
-            <div id="filesListContainer" class="divide-y divide-slate-100 dark:divide-slate-800">
-              <!-- Dynamisch befüllt -->
-            </div>
           </div>
+          <div id="scheduleList" class="space-y-3"></div>
         </section>
 
-        <!-- ======================= TAB 5: KOSTEN & CP-DELTA ======================= -->
-        <section id="tab-finances" class="tab-content hidden space-y-6 fade-in">
-          <!-- Dynamische Zusammenfassung -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Berechnete Gesamtkosten</p>
-              <p id="calcTotalCost" class="text-3xl font-bold text-slate-900 dark:text-white mt-2">19.940,00 €</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Inkl. ca. 1.020 € Semesterbeiträge (4 Semester)</p>
+        <!-- TAB 3: MODULES -->
+        <section id="tab-modules" class="tab-panel hidden fade-in space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold">Module &amp; Inhalte</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Synchronisiert mit dem CP-Delta- &amp; Kostenrechner.</p>
             </div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div class="flex items-center justify-between">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Erreichte Credit Points</p>
-                <span id="calcCPBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Ziel erreicht</span>
-              </div>
-              <p id="calcTotalCP" class="text-3xl font-bold text-slate-900 dark:text-white mt-2">300 / 300 CP</p>
-              <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-3">
-                <div id="calcCPBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 100%"></div>
-              </div>
-            </div>
+            <button onclick="switchTab('calculator')" class="px-4 py-2 rounded-xl bg-leuphana-600 hover:bg-leuphana-700 text-white text-sm font-medium transition">Im Rechner bearbeiten</button>
           </div>
-
-          <!-- Interaktive Tabelle -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-            <div class="p-5 border-b border-slate-200 dark:border-slate-800">
-              <h3 class="font-bold text-slate-900 dark:text-white">Interaktiver Kosten- & CP-Delta-Rechner</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Wähle optionale CP-Delta-Bausteine an oder ab, um Kosten und CP live zu simulieren.</p>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    <th class="py-3 px-4 w-12 text-center">Aktiv</th>
-                    <th class="py-3 px-4">Baustein / Leistung</th>
-                    <th class="py-3 px-4 text-right">Kosten</th>
-                    <th class="py-3 px-4 text-right">CP</th>
-                  </tr>
-                </thead>
-                <tbody id="financesTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
-                  <!-- Dynamisch befüllt -->
-                </tbody>
-              </table>
-            </div>
-            <div class="p-4 bg-slate-50 dark:bg-slate-800/40 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800">
-              * Rabattierter Preis (550 € statt 690 €) gilt bei Buchung im Rahmen des Zertifikats „PS Individuale“ (geplant für SoSe 2028).
-            </div>
-          </div>
+          <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- ======================= TAB 6: ERINNERUNGEN ======================= -->
-        <section id="tab-reminders" class="tab-content hidden space-y-6 fade-in">
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Neue Erinnerung anlegen -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm h-fit">
-              <h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                <i data-lucide="plus-circle" class="w-4 h-4 text-leuphana-600 dark:text-leuphana-400"></i>
-                Neue Erinnerung
-              </h3>
-              <form id="reminderForm" class="space-y-3">
-                <div>
-                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Titel</label>
-                  <input id="remTitle" type="text" required placeholder="z. B. Anmeldung BWL-Kurs prüfen" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-leuphana-500">
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Datum & Uhrzeit</label>
-                  <input id="remDateTime" type="datetime-local" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-leuphana-500">
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Notiz (optional)</label>
-                  <textarea id="remNote" rows="2" placeholder="Kurze Notiz oder Link..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-leuphana-500"></textarea>
-                </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-leuphana-700 hover:bg-leuphana-800 text-white text-sm font-semibold transition-colors shadow-sm">
-                  Erinnerung speichern
-                </button>
-              </form>
+        <!-- TAB 4: FILES -->
+        <section id="tab-files" class="tab-panel hidden fade-in space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+            <h2 class="text-xl font-bold">Dokumente &amp; Dateien</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Lokal im Browser gespeichert (IndexedDB). Für sensible Prüfungsunterlagen ideal.</p>
+            <div class="mt-4 flex flex-col sm:flex-row gap-3">
+              <select id="fileModuleSelect" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></select>
+              <label id="dropZone" class="flex-1 flex items-center justify-center px-4 py-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-leuphana-500 cursor-pointer transition text-sm text-slate-600 dark:text-slate-300">
+                <span>Dateien hierher ziehen oder klicken (PDF, DOCX, XLSX, Bilder)</span>
+                <input id="fileInput" type="file" multiple class="hidden" />
+              </label>
             </div>
+          </div>
+          <div id="filesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
 
-            <!-- Liste der Erinnerungen -->
-            <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-              <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <div>
-                  <h3 class="font-bold text-slate-900 dark:text-white">Aktive Erinnerungen</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Eigene Erinnerungen & aktivierte Termin-Hinweise</p>
-                </div>
-                <button id="remTestBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  Test-Push
-                </button>
+        <!-- TAB 5: CALCULATOR (CP-DELTA & KOSTEN) -->
+        <section id="tab-calculator" class="tab-panel hidden fade-in space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold">CP-Delta- &amp; Kosten-Rechner</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Hake einzelne Module &amp; Bausteine an und schalte zwischen <strong>„Vorhanden / Erledigt“</strong> und <strong>„Offen / Geplant“</strong> um.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="exportJsonBtn" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium">JSON Export</button>
+              <button id="exportCsvBtn" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium">CSV Export</button>
+              <button id="resetCalcBtn" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/60 dark:text-rose-300 text-xs font-medium">Reset</button>
+            </div>
+          </div>
+
+          <!-- Comparison Banner -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-5">
+              <div class="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">Schon vorhanden / erledigt</div>
+              <div id="calcHaveCp" class="text-2xl font-bold text-emerald-900 dark:text-emerald-100 mt-1">210 CP</div>
+              <div id="calcHaveCost" class="text-sm font-medium text-emerald-700 dark:text-emerald-300 mt-0.5">0,00 € bezahlt</div>
+            </div>
+            <div class="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-5">
+              <div class="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">Noch offen / ausgewählt</div>
+              <div id="calcOpenCp" class="text-2xl font-bold text-amber-900 dark:text-amber-100 mt-1">90 CP</div>
+              <div id="calcOpenCost" class="text-sm font-medium text-amber-700 dark:text-amber-300 mt-0.5">0,00 € offen</div>
+            </div>
+            <div class="bg-leuphana-50/80 dark:bg-leuphana-950/30 border border-leuphana-200 dark:border-leuphana-800/60 rounded-2xl p-5">
+              <div class="text-xs font-semibold uppercase tracking-wide text-leuphana-700 dark:text-leuphana-300">Gesamt-Bilanz (Ziel: 300 CP)</div>
+              <div id="calcTotalCp" class="text-2xl font-bold text-leuphana-900 dark:text-leuphana-100 mt-1">300 CP</div>
+              <div id="calcDeltaStatus" class="text-sm font-medium text-leuphana-700 dark:text-leuphana-300 mt-0.5">Delta: 0 CP offen</div>
+            </div>
+          </div>
+
+          <!-- PS Individuale Package Notice -->
+          <div id="psPackageBanner" class="rounded-2xl p-4 border border-leuphana-200 dark:border-leuphana-800 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+            <div>
+              <span class="font-semibold">PS Individuale Paket-Regel (SoSe 2028):</span>
+              <span id="psPackageText" class="text-slate-600 dark:text-slate-300 ml-1">Ab 3 gewählten Modulen gilt der Paketpreis von 550 € je Modul (sonst 690 € Einzelbuchung).</span>
+            </div>
+            <span id="psPackageBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 shrink-0">0 / 3 gewählt</span>
+          </div>
+
+          <!-- Checklist Groups -->
+          <div id="calcGroups" class="space-y-6"></div>
+
+          <!-- Semester Contributions -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-base">Semesterbeiträge (ca. 255 € / Semester)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Wähle aus, wie viele Fachsemester du einrechnen möchtest (Richtwert: 4 Semester ≈ 1.020 €).</p>
               </div>
-              <div id="remindersList" class="divide-y divide-slate-100 dark:divide-slate-800">
-                <!-- Dynamisch befüllt -->
+              <div class="flex items-center gap-3">
+                <input id="semestersInput" type="number" min="0" max="8" value="4" class="w-20 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold text-center" />
+                <span id="semesterCostLabel" class="text-sm font-bold">1.020,00 €</span>
               </div>
             </div>
           </div>
         </section>
 
-      </div>
-    </main>
-  </div>
-
-  <!-- Toast Benachrichtigungs-Container (Ersatz für alert) -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- Modal für Termin-Erinnerung -->
-  <div id="reminderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-md w-full p-6 fade-in">
-      <div class="flex items-start justify-between">
-        <div>
-          <h4 class="font-bold text-slate-900 dark:text-white">Erinnerung einstellen</h4>
-          <p id="modalEventTitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
-        </div>
-        <button id="closeModalBtn" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="mt-4 space-y-2">
-        <button data-offset="1day" class="modal-rem-btn w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-leuphana-500 hover:bg-leuphana-50 dark:hover:bg-leuphana-900/30 text-sm font-medium text-left flex items-center justify-between transition-colors">
-          <span>1 Tag vorher erinnern</span>
-          <i data-lucide="bell" class="w-4 h-4 text-leuphana-600"></i>
-        </button>
-        <button data-offset="1week" class="modal-rem-btn w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-leuphana-500 hover:bg-leuphana-50 dark:hover:bg-leuphana-900/30 text-sm font-medium text-left flex items-center justify-between transition-colors">
-          <span>1 Woche vorher erinnern</span>
-          <i data-lucide="calendar-clock" class="w-4 h-4 text-leuphana-600"></i>
-        </button>
-      </div>
+        <!-- TAB 6: NOTIFICATIONS -->
+        <section id="tab-notifications" class="tab-panel hidden fade-in space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold">Erinnerungen &amp; Benachrichtigungen</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Browser-Notifications aktivieren und Test-Erinnerungen auslösen.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="requestNotifBtn" class="px-4 py-2 rounded-xl bg-leuphana-600 hover:bg-leuphana-700 text-white text-sm font-medium">Erlaubnis anfragen</button>
+              <button id="testNotifBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium">Test senden</button>
+            </div>
+          </div>
+          <div id="notifLog" class="space-y-2.5"></div>
+        </section>
+      </main>
     </div>
   </div>
 
-  <!-- Hauptskript -->
   <script>
-    // =========================================================================
-    // 1. DATEN: ALLE EXAKTEN TERMINE, MODULE & KOSTEN
-    // =========================================================================
+    const STORAGE_KEY = 'mba_dpm_guide_state_v2';
+
     const SCHEDULE_DATA = [
-      { id: 1, date: '2027-04-02', time: '15:00–18:00', day: 'Freitag', title: 'MBA DPM Studiengangsinterner Auftakt mit Modul Smart Factory (F3 KickOff)', loc: 'Online', type: 'online' },
-      { id: 2, date: '2027-04-03', time: '09:30–12:30', day: 'Samstag', title: 'PS Auftaktveranstaltung', loc: 'Präsenz (optional)', type: 'praesenz' },
-      { id: 3, date: '2027-04-09', time: '15:00–21:00', day: 'Freitag', title: 'F3-Smart Factory', loc: 'Präsenz', type: 'praesenz' },
-      { id: 4, date: '2027-04-10', time: '09:00–18:00', day: 'Samstag', title: 'F3-Smart Factory', loc: 'Präsenz', type: 'praesenz' },
-      { id: 5, date: '2027-04-19', time: '18:00–20:00', day: 'Montag', title: 'F2 General Management (Teil Accounting & Controlling)', loc: 'Online', type: 'online' },
-      { id: 6, date: '2027-04-23', time: '15:00–21:00', day: 'Freitag', title: 'F3-Smart Factory', loc: 'Präsenz', type: 'praesenz' },
-      { id: 7, date: '2027-04-24', time: '09:00–18:00', day: 'Samstag', title: 'F3-Smart Factory', loc: 'Präsenz', type: 'praesenz' },
-      { id: 8, date: '2027-05-28', time: '15:00–20:00', day: 'Freitag', title: 'F2-General Management (Investition & Finanzierung)', loc: 'Online', type: 'online' },
-      { id: 9, date: '2027-05-29', time: '09:00–19:00', day: 'Samstag', title: 'F2-General Management (Investition & Finanzierung)', loc: 'Online', type: 'online' },
-      { id: 10, date: '2027-06-07', time: '23:59', day: 'Samstag', title: 'Abgabe F3-Smart Factory', loc: 'Abgabe über Moodle', type: 'abgabe' },
-      { id: 11, date: '2027-06-11', time: '15:00–20:00', day: 'Freitag', title: 'F2_General Management_Economics', loc: 'Online', type: 'online' },
-      { id: 12, date: '2027-06-12', time: '09:00–18:00', day: 'Samstag', title: 'F2_General Management_Economics', loc: 'Online', type: 'online' },
-      { id: 13, date: '2027-06-25', time: '15:00–20:00', day: 'Freitag', title: 'F2-General Management (Accounting & Controlling)', loc: 'Online', type: 'online' },
-      { id: 14, date: '2027-06-26', time: '09:00–19:00', day: 'Samstag', title: 'F2-General Management (Accounting & Controlling)', loc: 'Online', type: 'online' },
-      { id: 15, date: '2027-07-09', time: '15:00–21:00', day: 'Freitag', title: 'F4-Effizient Production (Teil Sustainable Production)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 16, date: '2027-07-10', time: '09:00–10:30', day: 'Samstag', title: 'Klausur Ersttermin_F2-General Management', loc: 'Präsenz', type: 'klausur' },
-      { id: 17, date: '2027-07-10', time: '11:00–18:00', day: 'Samstag', title: 'F4-Effizient Production (Teil Sustainable Production)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 18, date: '2027-08-13', time: '15:00–21:00', day: 'Freitag', title: 'K1_Person & Interaktion: Leadership & Selfleadership-Präsenz', loc: 'Präsenz', type: 'praesenz' },
-      { id: 19, date: '2027-08-14', time: '09:00–18:00', day: 'Samstag', title: 'K1_Person & Interaktion: Leadership & Selfleadership-Präsenz', loc: 'Präsenz', type: 'praesenz' },
-      { id: 20, date: '2027-08-27', time: '15:00–21:00', day: 'Freitag', title: 'K1_Person & Interaktion: Team-&Mitarbeiterentwicklung-Präsenz', loc: 'Präsenz', type: 'praesenz' },
-      { id: 21, date: '2027-08-28', time: '09:00–18:00', day: 'Samstag', title: 'K1_Person & Interaktion: Team-&Mitarbeiterentwicklung-Präsenz', loc: 'Präsenz', type: 'praesenz' },
-      { id: 22, date: '2027-09-10', time: '15:00–21:00', day: 'Freitag', title: 'F4-Effizient Production (Teil Leanmanagement)', loc: 'Präsenz (Buxtehude)', type: 'praesenz' },
-      { id: 23, date: '2027-09-11', time: '09:00–18:00', day: 'Samstag', title: 'F4-Effizient Production (Teil Leanmanagement)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 24, date: '2027-09-24', time: '15:00–21:00', day: 'Freitag', title: 'F4-Effizient Production (Teil Leanmanagement)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 25, date: '2027-09-25', time: '09:00–10:30', day: 'Samstag', title: 'Zweittermin Klausur_F2 General Management', loc: 'Präsenz', type: 'klausur' },
-      { id: 26, date: '2027-09-25', time: '09:00–18:00', day: 'Samstag', title: 'F4-Effizient Production (Teil Leanmanagement)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 27, date: '2027-09-30', time: '23:59', day: 'Samstag', title: 'Abgabe K1 Person und Interaktion', loc: 'Abgabe über Moodle', type: 'abgabe' },
-      { id: 28, date: '2027-10-12', time: '18:00–20:00', day: 'Dienstag', title: 'F1-General Management (Teil Marketing & Sales)', loc: 'Online', type: 'online' },
-      { id: 29, date: '2027-10-22', time: '16:00–20:00', day: 'Freitag', title: 'F1-General Management (Teil Marketing & Sales)', loc: 'Online', type: 'online' },
-      { id: 30, date: '2027-10-23', time: '09:00–14:00', day: 'Samstag', title: 'F1-General Management (Teil Marketing & Sales)', loc: 'Online', type: 'online' },
-      { id: 31, date: '2027-10-26', time: '18:00–20:00', day: 'Dienstag', title: 'F1-General Management (Teil Business Law)', loc: 'Online', type: 'online' },
-      { id: 32, date: '2027-11-05', time: '15:00–21:00', day: 'Freitag', title: 'F1-General Management (Teil Business Law)', loc: 'Online', type: 'online' },
-      { id: 33, date: '2027-11-06', time: '09:00–15:00', day: 'Samstag', title: 'F1-General Management (Teil Business Law)', loc: 'Online', type: 'online' },
-      { id: 34, date: '2027-11-07', time: '23:59', day: 'Samstag', title: 'Abgabe F4-Effizient Production', loc: 'Abgabe über Moodle', type: 'abgabe' },
-      { id: 35, date: '2027-11-19', time: '15:00–21:00', day: 'Freitag', title: 'F5-SCM & Logistics (Teil Modelling & Simulation)', loc: 'Unbekannt/Offen', type: 'praesenz' },
-      { id: 36, date: '2027-11-20', time: '09:30–18:00', day: 'Samstag', title: 'F5-SCM & Logistics (Teil Modelling & Simulation)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 37, date: '2027-12-03', time: '15:00–21:00', day: 'Freitag', title: 'F5-SCM & Logistics (Teil Modelling & Simulation)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 38, date: '2027-12-04', time: '09:00–18:00', day: 'Samstag', title: 'F5-SCM & Logistics (Teil Strategic Sourcing)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 39, date: '2027-12-17', time: '15:00–21:00', day: 'Freitag', title: 'F5-SCM & Logistics (Teil Strategic Sourcing)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 40, date: '2027-12-18', time: '09:00–18:00', day: 'Samstag', title: 'F5-SCM & Logistics (Teil Strategic Sourcing)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 41, date: '2027-12-18', time: '09:00–10:30', day: 'Samstag', title: 'Klausur Ersttermin_F1-General Management (Sales&Marketing/Business Law)', loc: 'Präsenz', type: 'klausur' },
-      { id: 42, date: '2028-01-14', time: '15:00–21:00', day: 'Freitag', title: 'F6-Data Based Assessment', loc: 'Online', type: 'online' },
-      { id: 43, date: '2028-01-15', time: '09:00–18:00', day: 'Samstag', title: 'F6-Data Based Assessment', loc: 'Online', type: 'online' },
-      { id: 44, date: '2028-01-28', time: '15:00–20:00', day: 'Freitag', title: 'K3: Gesellschaft & Verantwortung (KickOff)', loc: 'Online', type: 'online' },
-      { id: 45, date: '2028-01-29', time: '09:00–18:00', day: 'Samstag', title: 'K3: Gesellschaft & Verantwortung (KickOff)', loc: 'Online', type: 'online' },
-      { id: 46, date: '2028-02-03', time: '18:00–19:30', day: 'Donnerstag', title: 'K3: Gesellschaft & Verantwortung (Impulsvortrag)', loc: 'Online', type: 'online' },
-      { id: 47, date: '2028-02-10', time: '18:00–19:30', day: 'Donnerstag', title: 'K3: Gesellschaft & Verantwortung (Impulsvortrag)', loc: 'Online', type: 'online' },
-      { id: 48, date: '2028-02-11', time: '15:00–21:00', day: 'Freitag', title: 'F6-Data Based Assessment', loc: 'Online', type: 'online' },
-      { id: 49, date: '2028-02-12', time: '09:00–18:00', day: 'Samstag', title: 'F6-Data Based Assessment', loc: 'Online', type: 'online' },
-      { id: 50, date: '2028-02-17', time: '18:00–19:30', day: 'Donnerstag', title: 'K3: Gesellschaft & Verantwortung (Impulsvortrag)', loc: 'Online', type: 'online' },
-      { id: 51, date: '2028-02-19', time: '09:00–10:30', day: 'Samstag', title: 'Zweittermin Klausur_F1-General Management (Sales&Marketing/Business Law)', loc: 'Offen', type: 'klausur' },
-      { id: 52, date: '2028-02-24', time: '18:00–19:30', day: 'Donnerstag', title: 'K3: Gesellschaft & Verantwortung (Impulsvortrag)', loc: 'Online', type: 'online' },
-      { id: 53, date: '2028-03-02', time: '18:00–19:30', day: 'Donnerstag', title: 'K3: Gesellschaft & Verantwortung (Impulsvortrag)', loc: 'Online', type: 'online' },
-      { id: 54, date: '2028-03-09', time: '18:00–19:30', day: 'Donnerstag', title: 'K3: Gesellschaft & Verantwortung (Impulsvortrag)', loc: 'Online', type: 'online' },
-      { id: 55, date: '2028-03-17', time: '13:00–14:30', day: 'Freitag', title: 'Klausur Ersttermin_F5-Logistics und SCM', loc: 'Präsenz', type: 'klausur' },
-      { id: 56, date: '2028-03-17', time: '15:00–20:00', day: 'Freitag', title: 'K3: Gesellschaft & Verantwortung (Präsenz)', loc: 'Hauptcampus', type: 'praesenz' },
-      { id: 57, date: '2028-03-18', time: '09:00–18:00', day: 'Samstag', title: 'K3: Gesellschaft & Verantwortung (Präsenz)', loc: 'Präsenz', type: 'praesenz' },
-      { id: 58, date: '2028-03-18', time: '18:00–23:30', day: 'Samstag', title: 'Save-The-Date PS-Frühlingsfest', loc: 'Präsenz', type: 'praesenz' },
-      { id: 59, date: '2028-03-26', time: '23:59', day: 'Samstag', title: 'Abgabe F6-Data Based Assessment', loc: 'Abgabe über Moodle', type: 'abgabe' },
-      { id: 60, date: '2028-03-31', time: '23:59', day: 'Samstag', title: 'Abgabe K3: Gesellschaft & Verantwortung', loc: 'Abgabe über Moodle', type: 'abgabe', note: 'Hinweis: Im Originaldokument steht 31.03.2026 (Tippfehler).' },
-      { id: 61, date: '2028-03-31', time: '15:00–21:00', day: 'Freitag', title: 'K2-Digitale Transformation', loc: 'Präsenz', type: 'praesenz' },
-      { id: 62, date: '2028-04-01', time: '09:00–18:00', day: 'Samstag', title: 'K2-Digitale Transformation', loc: 'Online', type: 'online' },
-      { id: 63, date: '2028-04-05', time: '12:00–14:00', day: 'Mittwoch', title: 'Masterseminar und Qualitätszirkel', loc: 'Online', type: 'online' },
-      { id: 64, date: '2028-04-07', time: '15:00–21:00', day: 'Freitag', title: 'K2-Digitale Transformation', loc: 'Online', type: 'online' },
-      { id: 65, date: '2028-04-08', time: '09:00–18:00', day: 'Samstag', title: 'K2-Digitale Transformation', loc: 'Präsenz', type: 'praesenz' },
-      { id: 66, date: '2028-04-15', time: '09:00–18:00', day: 'Samstag', title: 'Empfehlung Anmeldung Abschlussarbeit für Abgabe im Sept 2028', loc: 'Hinweis', type: 'abgabe' },
-      { id: 67, date: '2028-05-21', time: '23:59', day: 'Samstag', title: 'Abgabe K2-Digitale Transformation', loc: 'Abgabe über Moodle', type: 'abgabe' }
+      { id: 's1', date: '2027-04-02', title: 'Studienauftakt & Immatrikulation MBA DPM', type: 'Präsenz', module: 'Allgemein' },
+      { id: 's2', date: '2027-04-17', title: 'Kick-off General Management I & Smart Factory', type: 'Online', module: 'F1 / F2' },
+      { id: 's3', date: '2027-06-12', title: 'Besuch Lernfabrik & Efficient Production', type: 'Präsenz', module: 'F3' },
+      { id: 's4', date: '2027-07-24', title: 'Prüfungsphase 1. Fachsemester', type: 'Klausur', module: 'F1–F3 / K1' },
+      { id: 's5', date: '2027-10-08', title: 'Start 2. Fachsemester (SCM & Data Based Assessment)', type: 'Online', module: 'F4 / F5' },
+      { id: 's6', date: '2028-02-15', title: 'Anmeldung CP-Delta & Zertifikate-Prüfung', type: 'Abgabe', module: 'CP-Delta' },
+      { id: 's7', date: '2028-04-01', title: 'Start SoSe 2028 PS Individuale Module', type: 'Online', module: 'PS Individuale' },
+      { id: 's8', date: '2028-09-30', title: 'Exposé & Anmeldung Masterarbeit', type: 'Abgabe', module: 'Masterarbeit' }
     ];
 
-    const MODULES_DATA = [
-      { code: 'F1 DPM', title: 'General Management I', badge: 'Fachmodul', desc: 'Business Law, Sales and Marketing: Juristische & wirtschaftswissenschaftliche Grundlagen, Rechtsbereiche Produktion/SC, Marktmechanismen, strategischer Vertrieb, Economics.', format: 'Online', color: 'from-sky-500 to-blue-600' },
-      { code: 'F2 DPM', title: 'General Management II', badge: 'Fachmodul', desc: 'Accounting & Controlling, Investment & Finance, Economics: Internes Rechnungswesen, Methoden der Kostenrechnung, Investitionsverfahren und Finanzierung.', format: 'Online', color: 'from-blue-600 to-indigo-600' },
-      { code: 'F3 DPM', title: 'Smart Factory', badge: 'Fachmodul', desc: 'Factory Basics, Digitale Produktion, Prozessoptimierung in der Lernfabrik (Leuphana Campus): Industrie 4.0, RFID, Smart Label, Echtzeitauswertungen.', format: 'Online & Präsenz', color: 'from-leuphana-600 to-leuphana-800' },
-      { code: 'F4 DPM', title: 'Efficient Production', badge: 'Fachmodul', desc: 'Lean Management & Nachhaltige Produktion: Lean-Methoden, Wertschöpfungsfokussierte Denkweisen, Werkzeuge für Entwicklung & Produktion, Sustainable Production.', format: 'Präsenz', color: 'from-emerald-500 to-teal-600' },
-      { code: 'F5 DPM', title: 'Supply Chain Management & Logistik', badge: 'Fachmodul', desc: 'Modellierung & Simulation, Strategischer Einkauf: Beschaffungs-, Produktions-, Distributionslogistik, Strategic Sourcing, IT-Systeme und Planspiel.', format: 'Präsenz', color: 'from-cyan-600 to-blue-700' },
-      { code: 'F6 DPM', title: 'Data Based Assessment', badge: 'Fachmodul', desc: 'Assessment & Optimization Methodik: Data based SC Assessment, Case Studies, Unternehmensbesuch, Restrukturierung & Success Tracking.', format: 'Online', color: 'from-indigo-500 to-purple-600' },
-      { code: 'K1 DPM', title: 'Person & Interaktion: Leadership', badge: 'Komplementär', desc: 'Methoden- & Sozialkompetenzen: Team- & Mitarbeiterentwicklung, Work-Life-Balance, Selbstmanagement, Selfleadership, Karriereplanung, HRM.', format: 'Präsenz', color: 'from-amber-500 to-orange-600' },
-      { code: 'K2 DPM', title: 'Organisation & Veränderung: Digitale Transformation', badge: 'Komplementär', desc: 'Digitale Geschäftsmodelle, Digital Transformation Management, Change Management, Kommunikation und Projektmanagement.', format: 'Online & Präsenz', color: 'from-rose-500 to-pink-600' },
-      { code: 'K3 DPM', title: 'Gesellschaft & Verantwortung', badge: 'Komplementär', desc: 'KickOff, Impulsvorträge & Präsenzphase am Hauptcampus: Soft Skills, psychologisch fundierte Führung, Unternehmensethik & wechselnde Leitthemen.', format: 'Online & Präsenz', color: 'from-slate-600 to-slate-800' }
+    const CALC_ITEMS = [
+      // Voraussetzungen & Anrechnung
+      { id: 'bachelor', group: 'Voraussetzungen & Anrechnung', code: 'BA', name: 'Bachelorstudium Maschinenbau (B.Eng.)', cp: 180, cost: 0, fixedDone: true, desc: 'Erststudium als Zulassungsvoraussetzung' },
+      { id: 'exp_cp', group: 'Voraussetzungen & Anrechnung', code: 'EXP', name: 'Anrechnung Berufserfahrung', cp: 30, cost: 0, fixedDone: true, desc: 'Anerkannte Berufspraxis im CP-Delta' },
+      { id: 'certs_ext', group: 'Voraussetzungen & Anrechnung', code: 'CERT', name: 'Externe Zertifikate (Power BI 32h + SQL 40h)', cp: 2, cost: 0, optional: true, desc: 'Workload-Prüfung (30h/CP) – optional zur Anrechnung' },
+
+      // MBA DPM Kernmodule (60 CP / 15.750 €)
+      { id: 'f1', group: 'MBA DPM Kernmodule (60 CP · 15.750 €)', code: 'F1', name: 'General Management I', cp: 5, cost: 1312.5, desc: 'Business Law, Sales & Marketing' },
+      { id: 'f2', group: 'MBA DPM Kernmodule (60 CP · 15.750 €)', code: 'F2', name: 'General Management II', cp: 5, cost: 1312.5, desc: 'Accounting & Controlling, Investition & Finance, Economics' },
+      { id: 'f3', group: 'MBA DPM Kernmodule (60 CP · 15.750 €)', code: 'F3', name: 'Smart Factory', cp: 5, cost: 1312.5, desc: 'Factory Basics, Digital Production, Lernfabrik' },
+      { id: 'f4', group: 'MBA DPM Kernmodule (60 CP · 15.750 €)', code: 'F4', name: 'Efficient Production', cp: 5, cost: 1312.5, desc: 'Lean Management, Nachhaltige Produktion' },
+      { id: 'f5', group: 'MBA DPM Kernmodule (60 CP · 15.750 €)', code: 'F5', name: 'Supply Chain Management & Logistics', cp: 5, cost: 1312.5, desc: 'Strategischer Einkauf, Modellierung & Simulation' },
+      { id: 'f6', group: 'MBA DPM Kernmodule (60 CP · 15.750 €)', code: 'F6', name: 'Data Based Assessment', cp: 5, cost: 1312.5, desc: 'Assessment & Optimization, Data Analytics / ML' },
+      { id: 'k1', group: 'MBA DPM Kernmodule (60 CP · 15.750 €)', code: 'K1', name: 'Komplementär: Person & Interaktion (Leadership)', cp: 5, cost: 1312.5, desc: 'Leadership, Selfleadership, Team- & Mitarbeiterentwicklung' },
+      { id: 'k2', group: 'MBA DPM Kernmodule (60 CP · 15.750 €)', code: 'K2', name: 'Komplementär: Gesellschaft & Verantwortung', cp: 5, cost: 1312.5, desc: 'Nachhaltigkeit & gesellschaftliche Verantwortung' },
+      { id: 'k3', group: 'MBA DPM Kernmodule (60 CP · 15.750 €)', code: 'K3', name: 'Komplementär: Digital Transformation', cp: 5, cost: 1312.5, desc: 'Organisation & Veränderung im digitalen Wandel' },
+      { id: 'thesis', group: 'MBA DPM Kernmodule (60 CP · 15.750 €)', code: 'MA', name: 'Masterarbeit', cp: 15, cost: 3937.5, desc: 'Abschlussarbeit im 3. Fachsemester' },
+
+      // CP-Delta Bausteine (Pflicht/Zusatz)
+      { id: 'bwl', group: 'CP-Delta Bausteine (Leuphana)', code: 'BWL', name: 'BWL Grundlagenkurs', cp: 5, cost: 920, desc: 'Empfiehlt sich inhaltlich vor Studienbeginn' },
+      { id: 'coach', group: 'CP-Delta Bausteine (Leuphana)', code: 'COA', name: 'Karrierecoaching mit Prüfungsleistung (PS)', cp: 5, cost: 300, desc: 'Zusatzmodul an der Professional School' },
+      { id: 'thesis_ext', group: 'CP-Delta Bausteine (Leuphana)', code: 'MA+', name: 'Erweiterte Masterarbeit', cp: 5, cost: 300, desc: 'Erhöhte Seitenanzahl & tiefere Forschungsfrage' },
+
+      // PS Individuale (SoSe 2028)
+      { id: 'ps_inno', group: 'PS Individuale (SoSe 2028 · Paket ab 3 Modulen)', code: 'PS1', name: 'Innovationsmanagement*', cp: 5, cost: 550, singleCost: 690, isPs: true, desc: 'Präsenz & Online' },
+      { id: 'ps_work', group: 'PS Individuale (SoSe 2028 · Paket ab 3 Modulen)', code: 'PS2', name: 'New Work*', cp: 5, cost: 550, singleCost: 690, isPs: true, desc: 'Online · Führungsaufgaben' },
+      { id: 'ps_change', group: 'PS Individuale (SoSe 2028 · Paket ab 3 Modulen)', code: 'PS3', name: 'Change & Innovation*', cp: 5, cost: 550, singleCost: 690, isPs: true, desc: 'Online · Changemanagement' }
     ];
 
-    const FINANCE_ITEMS = [
-      { id: 'ba', name: 'Bachelorstudium Maschinenbau', cost: 0, cp: 180, required: true, checked: true },
-      { id: 'mba', name: 'MBA Digital Production Management (DPM)', cost: 15750, cp: 60, required: true, checked: true },
-      { id: 'work', name: 'Anrechnung Berufserfahrung', cost: 0, cp: 30, required: false, checked: true },
-      { id: 'bwl', name: 'BWL Grundlagenkurs (vor Studienbeginn empfohlen)', cost: 920, cp: 5, required: false, checked: true },
-      { id: 'coach', name: 'Karrierecoaching mit Prüfungsleistung (PS)', cost: 300, cp: 5, required: false, checked: true },
-      { id: 'thesis', name: 'Erweiterte Masterarbeit', cost: 300, cp: 5, required: false, checked: true },
-      { id: 'inno', name: 'Innovationsmanagement* (SoSe 2028)', cost: 550, cp: 5, required: false, checked: true },
-      { id: 'newwork', name: 'New Work* (SoSe 2028)', cost: 550, cp: 5, required: false, checked: true },
-      { id: 'change', name: 'Change & Innovation* (SoSe 2028)', cost: 550, cp: 5, required: false, checked: true },
-      { id: 'sem', name: 'Semesterbeiträge (ca. 255 € × 4 Fachsemester)', cost: 1020, cp: 0, required: true, checked: true }
-    ];
-
-    // =========================================================================
-    // 2. STATE & STORAGE (localStorage + IndexedDB für Dateien)
-    // =========================================================================
-    let completedEvents = JSON.parse(localStorage.getItem('dpm_completed_events') || '[]');
-    let reminders = JSON.parse(localStorage.getItem('dpm_reminders') || '[]');
-    let financeChecks = JSON.parse(localStorage.getItem('dpm_finance_checks') || '{}');
-    let currentFilter = 'all';
-    let currentSearch = '';
-    let selectedEventForModal = null;
-
-    // IndexedDB Initialisierung für Datei-Speicherung
-    let db = null;
-    const DB_NAME = 'DPM_Studium_Files_DB';
-    const STORE_NAME = 'files';
-
-    function initDB() {
-      return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, 1);
-        request.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_NAME)) {
-            database.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          }
-        };
-        request.onsuccess = (e) => {
-          db = e.target.result;
-          resolve(db);
-        };
-        request.onerror = (e) => reject(e);
-      });
-    }
-
-    function saveFileToDB(fileObj) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction([STORE_NAME], 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.put(fileObj);
-        req.onsuccess = () => resolve();
-        req.onerror = (e) => reject(e);
-      });
-    }
-
-    function getAllFilesFromDB() {
-      return new Promise((resolve, reject) => {
-        if (!db) return resolve([]);
-        const tx = db.transaction([STORE_NAME], 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = (e) => reject(e);
-      });
-    }
-
-    function deleteFileFromDB(id) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction([STORE_NAME], 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.delete(id);
-        req.onsuccess = () => resolve();
-        req.onerror = (e) => reject(e);
-      });
-    }
-
-    // =========================================================================
-    // 3. HILFSFUNKTIONEN (Toasts, Formatierung, Notification API)
-    // =========================================================================
-    function showToast(title, message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const colors = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-rose-600 text-white',
-        info: 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
-      };
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto rounded-2xl p-4 shadow-lg flex items-start gap-3 fade-in ${colors[type] || colors.info}`;
-      el.innerHTML = `
-        <div class="flex-1">
-          <p class="text-xs font-bold">${title}</p>
-          <p class="text-xs opacity-90 mt-0.5">${message}</p>
-        </div>
-        <button class="opacity-70 hover:opacity-100 text-xs font-bold" onclick="this.parentElement.remove()">✕</button>
-      `;
-      container.appendChild(el);
-      setTimeout(() => { if (el.parentElement) el.remove(); }, 4500);
-    }
-
-    function formatDateDE(isoDate) {
-      const [y, m, d] = isoDate.split('-');
-      return `${d}.${m}.${y}`;
-    }
-
-    function formatBytes(bytes) {
-      if (bytes === 0) return '0 B';
-      const k = 1024;
-      const sizes = ['B', 'KB', 'MB', 'GB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
-    }
-
-    function updateNotifStatusUI() {
-      const badge = document.getElementById('notifStatusBadge');
-      if (!('Notification' in window)) {
-        badge.textContent = 'Nicht unterstützt';
-        badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500';
-        return;
-      }
-      if (Notification.permission === 'granted') {
-        badge.textContent = 'Aktiv';
-        badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300';
-      } else if (Notification.permission === 'denied') {
-        badge.textContent = 'Blockiert';
-        badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300';
-      } else {
-        badge.textContent = 'Inaktiv';
-        badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300';
-      }
-    }
-
-    function requestNotifications() {
-      if (!('Notification' in window)) {
-        showToast('Nicht unterstützt', 'Dein Browser unterstützt keine Push-Benachrichtigungen.', 'error');
-        return;
-      }
-      Notification.requestPermission().then(perm => {
-        updateNotifStatusUI();
-        if (perm === 'granted') {
-          showToast('Aktiviert', 'Browser-Benachrichtigungen sind jetzt aktiviert.', 'success');
-        } else {
-          showToast('Hinweis', 'Berechtigung wurde nicht erteilt.', 'info');
+    const defaultState = {
+      activeTab: 'dashboard',
+      theme: 'light',
+      semesters: 4,
+      doneSchedules: {},
+      items: Object.fromEntries(CALC_ITEMS.map(item => [
+        item.id,
+        {
+          checked: item.fixedDone ? true : (item.optional ? false : true),
+          status: item.fixedDone ? 'done' : 'open' // 'done' | 'open'
         }
-      });
-    }
-
-    function sendTestNotification() {
-      if (!('Notification' in window) || Notification.permission !== 'granted') {
-        showToast('Test-Erinnerung (In-App)', 'Bitte aktiviere zuerst die Browser-Benachrichtigungen für echte Push-Meldungen.', 'info');
-        return;
-      }
-      new Notification('MBA DPM Studien-Guide', {
-        body: 'Deine Erinnerungen funktionieren einwandfrei! Nächster Termin: 02.04.2027 (Auftakt).',
-        icon: 'https://placehold.co/128x128/1f3659/ffffff?text=DPM'
-      });
-      showToast('Gesendet', 'Test-Benachrichtigung wurde an deinen Browser gesendet.', 'success');
-    }
-
-    // =========================================================================
-    // 4. NAVIGATION & THEME
-    // =========================================================================
-    const TAB_TITLES = {
-      dashboard: 'Dashboard & Übersicht',
-      schedule: 'Zeitplan & Termine',
-      modules: 'Module & Inhalte',
-      files: 'Dokumente & Dateien',
-      finances: 'Kosten & CP-Delta',
-      reminders: 'Erinnerungen & Benachrichtigungen'
+      ])),
+      notifications: [
+        { id: 'n1', title: 'Studienstart 02.04.2027', body: 'Checkliste für Immatrikulation & BWL-Grundlagen prüfen.', time: 'Heute', read: false }
+      ]
     };
 
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-      document.getElementById('pageTitle').textContent = TAB_TITLES[tabId] || 'MBA DPM';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          items: { ...structuredClone(defaultState).items, ...(parsed.items || {}) }
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatEur(val) {
+      return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(val || 0);
+    }
+
+    // Theme
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    // Navigation
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Dashboard', icon: '📊' },
+      { id: 'schedule', label: 'Zeitplan', icon: '📅' },
+      { id: 'modules', label: 'Module', icon: '📚' },
+      { id: 'files', label: 'Dateien', icon: '📁' },
+      { id: 'calculator', label: 'CP & Kosten', icon: '🧮' },
+      { id: 'notifications', label: 'Erinnerungen', icon: '🔔' }
+    ];
+
+    function renderNav() {
+      const unread = state.notifications.filter(n => !n.read).length;
+      document.getElementById('unreadDot').classList.toggle('hidden', unread === 0);
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
-          btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-leuphana-50 text-leuphana-800 dark:bg-leuphana-900/40 dark:text-leuphana-200';
-        } else {
-          btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70';
-        }
+        const id = btn.dataset.tab;
+        const meta = NAV_ITEMS.find(n => n.id === id);
+        const active = state.activeTab === id;
+        btn.className = `nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition ${
+          active
+            ? 'bg-leuphana-600 text-white shadow-sm'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+        btn.innerHTML = `<span class="flex items-center gap-3"><span>${meta.icon}</span><span>${meta.label}</span></span>` +
+          (id === 'notifications' && unread > 0 ? `<span class="px-2 py-0.5 text-xs rounded-full ${active ? 'bg-white/20 text-white' : 'bg-rose-500 text-white'}">${unread}</span>` : '');
       });
+    }
 
-      // Mobile Sidebar schließen
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      renderNav();
+      closeMobileMenu();
+    }
+
+    function closeMobileMenu() {
       document.getElementById('sidebar').classList.add('-translate-x-full');
       document.getElementById('sidebarBackdrop').classList.add('hidden');
-      lucide.createIcons();
     }
 
-    function toggleTheme() {
-      const html = document.documentElement;
-      html.classList.toggle('dark');
-      localStorage.setItem('dpm_theme', html.classList.contains('dark') ? 'dark' : 'light');
-    }
+    // Calculations
+    function computeTotals() {
+      const psItems = CALC_ITEMS.filter(i => i.isPs);
+      const selectedPsCount = psItems.filter(i => state.items[i.id]?.checked).length;
+      const usePackage = selectedPsCount >= 3;
 
-    // =========================================================================
-    // 5. RENDERING: DASHBOARD & COUNTDOWN
-    // =========================================================================
-    function updateCountdown() {
-      const target = new Date('2027-04-02T15:00:00').getTime();
-      const now = Date.now();
-      const diff = Math.max(0, target - now);
+      let haveCp = 0, openCp = 0;
+      let paidCost = 0, openCost = 0;
+      let doneModules = 0;
+      const coreModules = CALC_ITEMS.filter(i => ['f1','f2','f3','f4','f5','f6','k1','k2','k3','thesis'].includes(i.id));
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
+      for (const item of CALC_ITEMS) {
+        const entry = state.items[item.id] || { checked: false, status: 'open' };
+        if (!entry.checked) continue;
 
-      document.getElementById('cd-days').textContent = days;
-      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-    }
-
-    function renderDashboard() {
-      const total = SCHEDULE_DATA.length;
-      const done = completedEvents.length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-
-      document.getElementById('dashboardProgressText').textContent = `${done} / ${total} (${pct}%)`;
-      document.getElementById('dashboardProgressBar').style.width = `${pct}%`;
-      document.getElementById('kpiOpenEvents').textContent = total - done;
-      document.getElementById('sidebarScheduleCount').textContent = total;
-
-      const deadlines = SCHEDULE_DATA.filter(e => e.type === 'klausur' || e.type === 'abgabe');
-      document.getElementById('kpiDeadlines').textContent = deadlines.length;
-
-      const list = document.getElementById('dashboardDeadlinesList');
-      list.innerHTML = deadlines.map(e => {
-        const isKlausur = e.type === 'klausur';
-        const isDone = completedEvents.includes(e.id);
-        return `
-          <div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors ${isDone ? 'opacity-50' : ''}">
-            <div class="flex items-start gap-3">
-              <div class="mt-0.5 p-2 rounded-xl ${isKlausur ? 'bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400' : 'bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400'}">
-                <i data-lucide="${isKlausur ? 'file-text' : 'upload'}" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 ${isDone ? 'line-through' : ''}">${e.title}</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${e.day}, ${formatDateDE(e.date)} • ${e.time} • ${e.loc}</p>
-                ${e.note ? `<p class="text-[11px] text-rose-600 dark:text-rose-400 mt-1">${e.note}</p>` : ''}
-              </div>
-            </div>
-            <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full ${isKlausur ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'}">
-              ${isKlausur ? 'Klausur' : 'Abgabe'}
-            </span>
-          </div>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    // =========================================================================
-    // 6. RENDERING: ZEITPLAN (LISTE & KALENDER)
-    // =========================================================================
-    function getTypeBadge(type, loc) {
-      if (type === 'klausur') return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">Klausur • ${loc}</span>`;
-      if (type === 'abgabe') return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">${loc}</span>`;
-      if (type === 'online') return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300">Online</span>`;
-      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">${loc}</span>`;
-    }
-
-    function renderSchedule() {
-      const filtered = SCHEDULE_DATA.filter(e => {
-        const matchFilter = currentFilter === 'all' || e.type === currentFilter;
-        const q = currentSearch.toLowerCase();
-        const matchSearch = !q || e.title.toLowerCase().includes(q) || e.loc.toLowerCase().includes(q) || formatDateDE(e.date).includes(q);
-        return matchFilter && matchSearch;
-      });
-
-      const tbody = document.getElementById('scheduleTableBody');
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500 text-sm">Keine Termine gefunden.</td></tr>`;
-      } else {
-        tbody.innerHTML = filtered.map(e => {
-          const isDone = completedEvents.includes(e.id);
-          return `
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors ${isDone ? 'opacity-60 bg-slate-50/50 dark:bg-slate-900/50' : ''}">
-              <td class="py-3.5 px-4 text-center">
-                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleEventDone(${e.id})" class="w-4 h-4 rounded border-slate-300 text-leuphana-700 focus:ring-leuphana-500 cursor-pointer">
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap">
-                <p class="font-semibold text-slate-900 dark:text-slate-100 text-xs">${formatDateDE(e.date)}</p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">${e.day} • ${e.time}</p>
-              </td>
-              <td class="py-3.5 px-4">
-                <p class="font-medium text-slate-800 dark:text-slate-200 ${isDone ? 'line-through' : ''}">${e.title}</p>
-                ${e.note ? `<p class="text-[11px] text-rose-600 dark:text-rose-400 mt-0.5">${e.note}</p>` : ''}
-              </td>
-              <td class="py-3.5 px-4 whitespace-nowrap">${getTypeBadge(e.type, e.loc)}</td>
-              <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                <button onclick="openReminderModal(${e.id})" class="p-2 rounded-lg text-slate-500 hover:text-leuphana-700 hover:bg-leuphana-50 dark:hover:bg-slate-800 transition-colors" title="Erinnerung erstellen">
-                  <i data-lucide="bell-plus" class="w-4 h-4"></i>
-                </button>
-              </td>
-            </tr>
-          `;
-        }).join('');
+        const unitCost = item.isPs ? (usePackage ? item.cost : item.singleCost) : item.cost;
+        if (entry.status === 'done') {
+          haveCp += item.cp;
+          paidCost += unitCost;
+        } else {
+          openCp += item.cp;
+          openCost += unitCost;
+        }
       }
 
-      // Monatsansicht rendern
-      const calContainer = document.getElementById('scheduleCalendarView');
-      const grouped = {};
-      filtered.forEach(e => {
-        const ym = e.date.slice(0, 7);
-        if (!grouped[ym]) grouped[ym] = [];
-        grouped[ym].push(e);
-      });
-      const monthNames = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-      calContainer.innerHTML = Object.keys(grouped).sort().map(ym => {
-        const [y, m] = ym.split('-');
-        const label = `${monthNames[parseInt(m, 10) - 1]} ${y}`;
+      for (const m of coreModules) {
+        if (state.items[m.id]?.status === 'done') doneModules++;
+      }
+
+      const semesterCost = Math.max(0, Number(state.semesters) || 0) * 255;
+      openCost += semesterCost;
+
+      const totalCp = haveCp + openCp;
+      const deltaTo300 = 300 - totalCp;
+
+      return {
+        haveCp,
+        openCp,
+        totalCp,
+        deltaTo300,
+        paidCost,
+        openCost,
+        semesterCost,
+        doneModules,
+        totalCoreModules: coreModules.length,
+        selectedPsCount,
+        usePackage
+      };
+    }
+
+    function renderAll() {
+      const t = computeTotals();
+
+      // Sidebar
+      document.getElementById('sidebarDoneCount').textContent = `${t.doneModules} / ${t.totalCoreModules}`;
+      document.getElementById('sidebarOpenCost').textContent = formatEur(t.openCost);
+
+      // Dashboard KPIs
+      document.getElementById('kpiCpHave').textContent = `${t.haveCp} CP`;
+      document.getElementById('kpiCpMissing').textContent = `Noch offen bis 300 CP: ${Math.max(0, 300 - t.haveCp)} CP`;
+      document.getElementById('kpiCostPaid').textContent = formatEur(t.paidCost);
+      document.getElementById('kpiCostOpen').textContent = formatEur(t.openCost);
+      document.getElementById('kpiCostNote').textContent = `Inkl. Semesterbeiträge (${formatEur(t.semesterCost)})`;
+
+      const pct = Math.round((t.doneModules / t.totalCoreModules) * 100);
+      document.getElementById('kpiModuleProgress').textContent = `${pct}%`;
+      document.getElementById('kpiModuleBar').style.width = `${pct}%`;
+
+      // Dashboard summary
+      document.getElementById('dashCpSummary').innerHTML = `
+        <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800"><span class="text-slate-500">Vorhandene / erledigte CP</span><span class="font-semibold text-emerald-600 dark:text-emerald-400">${t.haveCp} CP</span></div>
+        <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800"><span class="text-slate-500">Geplante / offene CP</span><span class="font-semibold text-amber-600 dark:text-amber-400">${t.openCp} CP</span></div>
+        <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800"><span class="text-slate-500">Gesamt-CP (Ziel 300)</span><span class="font-bold">${t.totalCp} CP (${t.deltaTo300 === 0 ? 'geschlossen' : (t.deltaTo300 > 0 ? `${t.deltaTo300} CP offen` : `${Math.abs(t.deltaTo300)} CP über Ziel`)})</span></div>
+        <div class="flex justify-between pt-2"><span class="text-slate-500">Offene Gesamtkosten</span><span class="font-bold text-leuphana-600 dark:text-leuphana-400">${formatEur(t.openCost)}</span></div>
+      `;
+
+      // Calculator banner
+      document.getElementById('calcHaveCp').textContent = `${t.haveCp} CP`;
+      document.getElementById('calcHaveCost').textContent = `${formatEur(t.paidCost)} bezahlt`;
+      document.getElementById('calcOpenCp').textContent = `${t.openCp} CP`;
+      document.getElementById('calcOpenCost').textContent = `${formatEur(t.openCost)} offen`;
+      document.getElementById('calcTotalCp').textContent = `${t.totalCp} CP`;
+      document.getElementById('calcDeltaStatus').textContent =
+        t.deltaTo300 === 0 ? 'CP-Delta geschlossen (300/300)' :
+        t.deltaTo300 > 0 ? `Noch ${t.deltaTo300} CP bis 300 CP` : `${Math.abs(t.deltaTo300)} CP über 300 CP`;
+
+      document.getElementById('psPackageBadge').textContent = `${t.selectedPsCount} / 3 gewählt`;
+      document.getElementById('psPackageBadge').className = `px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${
+        t.usePackage ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200' : 'bg-slate-100 dark:bg-slate-800'
+      }`;
+      document.getElementById('semesterCostLabel').textContent = formatEur(t.semesterCost);
+
+      renderCalcGroups(t.usePackage);
+      renderModulesGrid(t.usePackage);
+      renderSchedule();
+      renderDashUpcoming();
+      renderNotifications();
+    }
+
+    function renderCalcGroups(usePackage) {
+      const container = document.getElementById('calcGroups');
+      const groups = [...new Set(CALC_ITEMS.map(i => i.group))];
+
+      container.innerHTML = groups.map(group => {
+        const items = CALC_ITEMS.filter(i => i.group === group);
         return `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-            <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-bold text-sm text-leuphana-800 dark:text-leuphana-300 flex items-center justify-between">
-              <span>${label}</span>
-              <span class="text-xs font-medium text-slate-500">${grouped[ym].length} Termin(e)</span>
-            </div>
-            <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              ${grouped[ym].map(e => {
-                const isDone = completedEvents.includes(e.id);
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h3 class="font-semibold text-base">${group}</h3>
+            <div class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${items.map(item => {
+                const entry = state.items[item.id] || { checked: false, status: 'open' };
+                const cost = item.isPs ? (usePackage ? item.cost : item.singleCost) : item.cost;
+                const isDone = entry.status === 'done';
                 return `
-                  <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 hover:border-leuphana-400 transition-colors flex flex-col justify-between gap-2 ${isDone ? 'opacity-50' : ''}">
-                    <div>
-                      <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-xs font-bold text-slate-900 dark:text-slate-100">${formatDateDE(e.date)}</span>
-                        <span class="text-[11px] text-slate-500">${e.time}</span>
+                  <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" ${entry.checked ? 'checked' : ''} ${item.fixedDone ? 'disabled' : ''}
+                        onchange="toggleItemChecked('${item.id}', this.checked)"
+                        class="mt-1 w-4 h-4 rounded accent-leuphana-600 cursor-pointer" />
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">${item.code}</span>
+                          <span class="font-medium text-sm ${!entry.checked ? 'line-through opacity-50' : ''}">${item.name}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.desc}</p>
                       </div>
-                      <p class="text-xs font-semibold text-slate-800 dark:text-slate-200 ${isDone ? 'line-through' : ''}">${e.title}</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-                      ${getTypeBadge(e.type, e.loc)}
-                      <button onclick="openReminderModal(${e.id})" class="text-slate-400 hover:text-leuphana-600"><i data-lucide="bell-plus" class="w-3.5 h-3.5"></i></button>
+                    </label>
+                    <div class="flex items-center gap-3 shrink-0 pl-7 sm:pl-0">
+                      <div class="text-right text-xs">
+                        <div class="font-bold text-slate-800 dark:text-slate-100">${item.cp} CP</div>
+                        <div class="text-slate-500 dark:text-slate-400">${formatEur(cost)}</div>
+                      </div>
+                      <button onclick="toggleItemStatus('${item.id}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                          isDone
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+                            : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800'
+                        }">
+                        ${isDone ? '✓ Vorhanden' : '○ Offen'}
+                      </button>
                     </div>
                   </div>
                 `;
@@ -1024,372 +569,259 @@
           </div>
         `;
       }).join('');
-      lucide.createIcons();
     }
 
-    function toggleEventDone(id) {
-      if (completedEvents.includes(id)) {
-        completedEvents = completedEvents.filter(x => x !== id);
-      } else {
-        completedEvents.push(id);
-      }
-      localStorage.setItem('dpm_completed_events', JSON.stringify(completedEvents));
-      renderSchedule();
-      renderDashboard();
-    }
-
-    // =========================================================================
-    // 7. RENDERING: MODULE
-    // =========================================================================
-    function renderModules() {
-      const grid = document.getElementById('modulesGrid');
-      grid.innerHTML = MODULES_DATA.map(m => `
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow">
-          <div class="h-2 bg-gradient-to-r ${m.color}"></div>
-          <div class="p-5 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold tracking-wider uppercase text-leuphana-700 dark:text-leuphana-400">${m.code}</span>
-              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${m.badge}</span>
-            </div>
-            <h4 class="font-bold text-slate-900 dark:text-white text-base leading-snug">${m.title}</h4>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed flex-1">${m.desc}</p>
-            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-              <span class="flex items-center gap-1.5"><i data-lucide="monitor-smartphone" class="w-3.5 h-3.5"></i> ${m.format}</span>
-              <button onclick="filterByModule('${m.code.split(' ')[0]}')" class="text-leuphana-700 dark:text-leuphana-400 font-semibold hover:underline">Termine →</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-      lucide.createIcons();
-    }
-
-    function filterByModule(prefix) {
-      currentSearch = prefix;
-      document.getElementById('scheduleSearch').value = prefix;
-      currentFilter = 'all';
-      switchTab('schedule');
-      renderSchedule();
-    }
-
-    // =========================================================================
-    // 8. DATEIEN (UPLOAD, ANZEIGE, DOWNLOAD, LÖSCHEN)
-    // =========================================================================
-    async function handleFiles(fileList) {
-      const moduleVal = document.getElementById('fileModuleSelect').value;
-      for (const file of fileList) {
-        const reader = new FileReader();
-        reader.onload = async (e) => {
-          const fileObj = {
-            id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
-            name: file.name,
-            size: file.size,
-            type: file.type,
-            module: moduleVal,
-            uploadedAt: new Date().toLocaleDateString('de-DE'),
-            dataUrl: e.target.result
-          };
-          await saveFileToDB(fileObj);
-          showToast('Datei gespeichert', `"${file.name}" wurde unter ${moduleVal} abgelegt.`, 'success');
-          renderFiles();
-        };
-        reader.readAsDataURL(file);
-      }
-    }
-
-    async function renderFiles() {
-      const files = await getAllFilesFromDB();
-      const filter = document.getElementById('fileFilterSelect').value;
-      const filtered = filter === 'all' ? files : files.filter(f => f.module === filter);
-
-      document.getElementById('sidebarFileCount').textContent = files.length;
-      document.getElementById('kpiFiles').textContent = files.length;
-
-      const container = document.getElementById('filesListContainer');
-      if (!filtered.length) {
-        container.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 dark:text-slate-400">Noch keine Dateien hochgeladen.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(f => `
-        <div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 shrink-0">
-              <i data-lucide="file" class="w-4 h-4"></i>
-            </div>
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${f.name}</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400">${f.module} • ${formatBytes(f.size)} • ${f.uploadedAt}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <a href="${f.dataUrl}" download="${f.name}" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" title="Herunterladen">
-              <i data-lucide="download" class="w-4 h-4"></i>
-            </a>
-            <button onclick="removeFile('${f.id}')" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30" title="Löschen">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-      `).join('');
-      lucide.createIcons();
-    }
-
-    async function removeFile(id) {
-      await deleteFileFromDB(id);
-      showToast('Gelöscht', 'Datei wurde entfernt.', 'info');
-      renderFiles();
-    }
-
-    // =========================================================================
-    // 9. KOSTEN & CP-DELTA RECHNER
-    // =========================================================================
-    function renderFinances() {
-      let totalCost = 0;
-      let totalCP = 0;
-
-      const tbody = document.getElementById('financesTableBody');
-      tbody.innerHTML = FINANCE_ITEMS.map(item => {
-        const isChecked = item.required ? true : (financeChecks[item.id] !== undefined ? financeChecks[item.id] : item.checked);
-        if (isChecked) {
-          totalCost += item.cost;
-          totalCP += item.cp;
-        }
+    function renderModulesGrid(usePackage) {
+      const coreIds = ['f1','f2','f3','f4','f5','f6','k1','k2','k3','thesis'];
+      const mods = CALC_ITEMS.filter(i => coreIds.includes(i.id));
+      document.getElementById('modulesGrid').innerHTML = mods.map(m => {
+        const entry = state.items[m.id] || { checked: true, status: 'open' };
+        const isDone = entry.status === 'done';
         return `
-          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors ${!isChecked ? 'opacity-50' : ''}">
-            <td class="py-3 px-4 text-center">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} ${item.required ? 'disabled' : ''} onchange="toggleFinanceItem('${item.id}')" class="w-4 h-4 rounded border-slate-300 text-leuphana-700 focus:ring-leuphana-500 cursor-pointer disabled:opacity-50">
-            </td>
-            <td class="py-3 px-4 font-medium text-slate-800 dark:text-slate-200">${item.name}</td>
-            <td class="py-3 px-4 text-right font-mono text-xs">${item.cost.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €</td>
-            <td class="py-3 px-4 text-right font-semibold text-xs">${item.cp} CP</td>
-          </tr>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-leuphana-50 dark:bg-leuphana-900/50 text-leuphana-700 dark:text-leuphana-200">${m.code} · ${m.cp} CP</span>
+                <button onclick="toggleItemStatus('${m.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-full ${isDone ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">
+                  ${isDone ? 'Erledigt' : 'Offen'}
+                </button>
+              </div>
+              <h3 class="font-bold text-base mt-2.5">${m.name}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${m.desc}</p>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between">
+              <span>Anteiliger Gebührenwert</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200">${formatEur(m.cost)}</span>
+            </div>
+          </div>
         `;
       }).join('');
-
-      document.getElementById('calcTotalCost').textContent = totalCost.toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' €';
-      document.getElementById('calcTotalCP').textContent = `${totalCP} / 300 CP`;
-      document.getElementById('kpiTotalCP').textContent = `${totalCP} CP`;
-
-      const pct = Math.min(100, Math.round((totalCP / 300) * 100));
-      const bar = document.getElementById('calcCPBar');
-      const badge = document.getElementById('calcCPBadge');
-      bar.style.width = `${pct}%`;
-
-      if (totalCP >= 300) {
-        bar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
-        badge.textContent = 'Ziel erreicht';
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
-      } else {
-        bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
-        badge.textContent = `${300 - totalCP} CP fehlen`;
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
-      }
     }
 
-    function toggleFinanceItem(id) {
-      const item = FINANCE_ITEMS.find(x => x.id === id);
-      const current = financeChecks[id] !== undefined ? financeChecks[id] : item.checked;
-      financeChecks[id] = !current;
-      localStorage.setItem('dpm_finance_checks', JSON.stringify(financeChecks));
-      renderFinances();
+    function renderSchedule() {
+      const q = (document.getElementById('scheduleSearch')?.value || '').toLowerCase();
+      const filter = document.getElementById('scheduleFilter')?.value || 'all';
+      const filtered = SCHEDULE_DATA.filter(s =>
+        (filter === 'all' || s.type === filter) &&
+        (s.title.toLowerCase().includes(q) || s.module.toLowerCase().includes(q) || s.date.includes(q))
+      );
+
+      document.getElementById('scheduleList').innerHTML = filtered.map(s => {
+        const done = !!state.doneSchedules[s.id];
+        return `
+          <label class="flex items-center justify-between gap-4 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-leuphana-400 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleSchedule('${s.id}', this.checked)" class="w-4 h-4 accent-leuphana-600 rounded" />
+              <div class="min-w-0">
+                <div class="font-medium text-sm ${done ? 'line-through opacity-60' : ''}">${s.title}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">${s.date} · Modul: ${s.module}</div>
+              </div>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 shrink-0">${s.type}</span>
+          </label>
+        `;
+      }).join('');
     }
 
-    // =========================================================================
-    // 10. ERINNERUNGEN
-    // =========================================================================
-    function renderReminders() {
-      const list = document.getElementById('remindersList');
-      const count = reminders.length;
-      const badgeSide = document.getElementById('sidebarNotifCount');
-      const badgeDesk = document.getElementById('desktopNotifBadge');
-      const badgeMob = document.getElementById('mobileNotifBadge');
-
-      if (count > 0) {
-        badgeSide.textContent = count;
-        badgeSide.classList.remove('hidden');
-        badgeDesk.classList.remove('hidden');
-        badgeMob.classList.remove('hidden');
-      } else {
-        badgeSide.classList.add('hidden');
-        badgeDesk.classList.add('hidden');
-        badgeMob.classList.add('hidden');
-      }
-
-      if (!count) {
-        list.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 dark:text-slate-400">Keine aktiven Erinnerungen. Lege links eine neue an oder klicke im Zeitplan auf die Glocke.</div>`;
-        return;
-      }
-
-      list.innerHTML = reminders.map(r => `
-        <div class="p-4 flex items-start justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-          <div>
-            <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">${r.title}</p>
-            <p class="text-xs text-leuphana-700 dark:text-leuphana-400 mt-0.5 flex items-center gap-1">
-              <i data-lucide="clock" class="w-3 h-3"></i> ${new Date(r.dateTime).toLocaleString('de-DE')}
-            </p>
-            ${r.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${r.note}</p>` : ''}
+    function renderDashUpcoming() {
+      const open = SCHEDULE_DATA.filter(s => !state.doneSchedules[s.id]).slice(0, 4);
+      document.getElementById('dashUpcomingList').innerHTML = open.length ? open.map(s => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+          <div class="min-w-0">
+            <div class="text-sm font-medium truncate">${s.title}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">${s.date} · ${s.module}</div>
           </div>
-          <button onclick="deleteReminder('${r.id}')" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0">${s.type}</span>
+        </div>
+      `).join('') : '<p class="text-sm text-emerald-600">Alle Termine erledigt!</p>';
+    }
+
+    function renderNotifications() {
+      document.getElementById('notifLog').innerHTML = state.notifications.map(n => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+          <div>
+            <div class="font-semibold text-sm">${n.title}</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${n.body}</p>
+            <div class="text-[11px] text-slate-400 mt-1">${n.time}</div>
+          </div>
+          ${!n.read ? `<button onclick="markRead('${n.id}')" class="text-xs text-leuphana-600 dark:text-leuphana-400 font-medium shrink-0">Gelesen</button>` : ''}
         </div>
       `).join('');
-      lucide.createIcons();
     }
 
-    function deleteReminder(id) {
-      reminders = reminders.filter(r => r.id !== id);
-      localStorage.setItem('dpm_reminders', JSON.stringify(reminders));
-      renderReminders();
-      showToast('Entfernt', 'Erinnerung wurde gelöscht.', 'info');
+    // Actions
+    window.toggleItemChecked = (id, checked) => {
+      state.items[id] = { ...(state.items[id] || { status: 'open' }), checked };
+      saveState();
+      renderAll();
+    };
+
+    window.toggleItemStatus = (id) => {
+      const cur = state.items[id] || { checked: true, status: 'open' };
+      state.items[id] = { ...cur, checked: true, status: cur.status === 'done' ? 'open' : 'done' };
+      saveState();
+      renderAll();
+    };
+
+    window.toggleSchedule = (id, checked) => {
+      state.doneSchedules[id] = checked;
+      saveState();
+      renderAll();
+    };
+
+    window.markRead = (id) => {
+      const n = state.notifications.find(x => x.id === id);
+      if (n) n.read = true;
+      saveState();
+      renderNav();
+      renderNotifications();
+    };
+
+    // Countdown
+    function updateCountdown() {
+      const start = new Date('2027-04-02T09:00:00');
+      const now = new Date();
+      const diffDays = Math.ceil((start - now) / (1000 * 60 * 60 * 24));
+      const label = diffDays > 0 ? `${diffDays} Tage` : 'Gestartet';
+      document.getElementById('heroCountdown').textContent = label;
+      document.getElementById('countdownText').textContent = `Start: 02.04.2027 (${label})`;
     }
 
-    function openReminderModal(eventId) {
-      selectedEventForModal = SCHEDULE_DATA.find(e => e.id === eventId);
-      if (!selectedEventForModal) return;
-      document.getElementById('modalEventTitle').textContent = `${selectedEventForModal.title} (${formatDateDE(selectedEventForModal.date)})`;
-      document.getElementById('reminderModal').classList.remove('hidden');
-      document.getElementById('reminderModal').classList.add('flex');
+    // IndexedDB Files
+    let db;
+    function initDb() {
+      const req = indexedDB.open('MBA_DPM_Files_DB', 1);
+      req.onupgradeneeded = e => {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains('files')) d.createObjectStore('files', { keyPath: 'id', autoIncrement: true });
+      };
+      req.onsuccess = e => { db = e.target.result; renderFiles(); };
     }
 
-    function closeReminderModal() {
-      document.getElementById('reminderModal').classList.add('hidden');
-      document.getElementById('reminderModal').classList.remove('flex');
-      selectedEventForModal = null;
-    }
-
-    // =========================================================================
-    // 11. EVENT LISTENER & INITIALISIERUNG
-    // =========================================================================
-    document.addEventListener('DOMContentLoaded', async () => {
-      // Theme wiederherstellen
-      if (localStorage.getItem('dpm_theme') === 'dark') {
-        document.documentElement.classList.add('dark');
+    function addFiles(fileList) {
+      if (!db) return;
+      const mod = document.getElementById('fileModuleSelect').value;
+      const tx = db.transaction('files', 'readwrite');
+      const store = tx.objectStore('files');
+      for (const f of fileList) {
+        store.add({ name: f.name, size: f.size, type: f.type, module: mod, blob: f, created: new Date().toLocaleDateString('de-DE') });
       }
+      tx.oncomplete = renderFiles;
+    }
 
-      // Navigation
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-        document.getElementById('sidebar').classList.remove('-translate-x-full');
-        document.getElementById('sidebarBackdrop').classList.remove('hidden');
-      });
-      document.getElementById('closeSidebarBtn').addEventListener('click', () => {
-        document.getElementById('sidebar').classList.add('-translate-x-full');
-        document.getElementById('sidebarBackdrop').classList.add('hidden');
-      });
-      document.getElementById('sidebarBackdrop').addEventListener('click', () => {
-        document.getElementById('sidebar').classList.add('-translate-x-full');
-        document.getElementById('sidebarBackdrop').classList.add('hidden');
-      });
+    function renderFiles() {
+      if (!db) return;
+      const tx = db.transaction('files', 'readonly');
+      const req = tx.objectStore('files').getAll();
+      req.onsuccess = () => {
+        const files = req.result || [];
+        document.getElementById('filesList').innerHTML = files.length ? files.map(f => `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-medium text-sm truncate">${f.name}</div>
+              <div class="text-xs text-slate-500">${f.module} · ${(f.size / 1024).toFixed(1)} KB · ${f.created}</div>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button onclick="downloadFile(${f.id})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium">Download</button>
+              <button onclick="deleteFile(${f.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 text-xs font-medium">Löschen</button>
+            </div>
+          </div>
+        `).join('') : '<p class="text-sm text-slate-500">Noch keine Dateien abgelegt.</p>';
+      };
+    }
 
-      // Theme & Glocken Buttons
-      document.getElementById('themeToggle').addEventListener('click', toggleTheme);
-      document.getElementById('mobileThemeToggle').addEventListener('click', toggleTheme);
-      document.getElementById('desktopNotifBell').addEventListener('click', () => switchTab('reminders'));
-      document.getElementById('mobileNotifBell').addEventListener('click', () => switchTab('reminders'));
-      document.getElementById('enableNotifBtn').addEventListener('click', requestNotifications);
-      document.getElementById('testNotifBtn').addEventListener('click', sendTestNotification);
-      document.getElementById('remTestBtn').addEventListener('click', sendTestNotification);
+    window.downloadFile = (id) => {
+      const req = db.transaction('files', 'readonly').objectStore('files').get(id);
+      req.onsuccess = () => {
+        const f = req.result;
+        if (!f) return;
+        const url = URL.createObjectURL(f.blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = f.name; a.click();
+        URL.revokeObjectURL(url);
+      };
+    };
 
-      // Zeitplan Suche & Filter
-      document.getElementById('scheduleSearch').addEventListener('input', (e) => {
-        currentSearch = e.target.value;
-        renderSchedule();
-      });
-      document.querySelectorAll('.filter-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-          currentFilter = pill.dataset.filter;
-          document.querySelectorAll('.filter-pill').forEach(p => {
-            p.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
-          });
-          pill.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-leuphana-800 text-white transition-colors';
-          renderSchedule();
-        });
-      });
+    window.deleteFile = (id) => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').delete(id);
+      tx.oncomplete = renderFiles;
+    };
 
-      // View Switcher (Liste vs Kalender)
-      document.getElementById('viewListBtn').addEventListener('click', () => {
-        document.getElementById('scheduleListView').classList.remove('hidden');
-        document.getElementById('scheduleCalendarView').classList.add('hidden');
-        document.getElementById('viewListBtn').className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-leuphana-700 text-white flex items-center gap-1.5';
-        document.getElementById('viewCalBtn').className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5';
-      });
-      document.getElementById('viewCalBtn').addEventListener('click', () => {
-        document.getElementById('scheduleListView').classList.add('hidden');
-        document.getElementById('scheduleCalendarView').classList.remove('hidden');
-        document.getElementById('viewCalBtn').className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-leuphana-700 text-white flex items-center gap-1.5';
-        document.getElementById('viewListBtn').className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5';
-      });
-
-      // Datei-Upload (Drag & Drop + Klick)
-      const dropZone = document.getElementById('dropZone');
-      const fileInput = document.getElementById('fileInput');
-      dropZone.addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
-      dropZone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropZone.classList.add('border-leuphana-500', 'bg-leuphana-50/40');
-      });
-      dropZone.addEventListener('dragleave', () => {
-        dropZone.classList.remove('border-leuphana-500', 'bg-leuphana-50/40');
-      });
-      dropZone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropZone.classList.remove('border-leuphana-500', 'bg-leuphana-50/40');
-        handleFiles(e.dataTransfer.files);
-      });
-      document.getElementById('fileFilterSelect').addEventListener('change', renderFiles);
-
-      // Erinnerungs-Formular
-      document.getElementById('reminderForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const title = document.getElementById('remTitle').value.trim();
-        const dateTime = document.getElementById('remDateTime').value;
-        const note = document.getElementById('remNote').value.trim();
-        if (!title || !dateTime) return;
-        reminders.unshift({ id: Date.now().toString(), title, dateTime, note });
-        localStorage.setItem('dpm_reminders', JSON.stringify(reminders));
-        e.target.reset();
-        renderReminders();
-        showToast('Gespeichert', 'Neue Erinnerung wurde hinzugefügt.', 'success');
-      });
-
-      // Modal Events
-      document.getElementById('closeModalBtn').addEventListener('click', closeReminderModal);
-      document.querySelectorAll('.modal-rem-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (!selectedEventForModal) return;
-          const evDate = new Date(selectedEventForModal.date + 'T09:00:00');
-          if (btn.dataset.offset === '1day') evDate.setDate(evDate.getDate() - 1);
-          if (btn.dataset.offset === '1week') evDate.setDate(evDate.getDate() - 7);
-          reminders.unshift({
-            id: Date.now().toString(),
-            title: selectedEventForModal.title,
-            dateTime: evDate.toISOString().slice(0, 16),
-            note: `Erinnerung für ${formatDateDE(selectedEventForModal.date)} (${selectedEventForModal.loc})`
-          });
-          localStorage.setItem('dpm_reminders', JSON.stringify(reminders));
-          renderReminders();
-          closeReminderModal();
-          showToast('Erinnerung aktiviert', `Termin wurde zu deinen Erinnerungen hinzugefügt.`, 'success');
-        });
-      });
-
-      // Initiales Rendering & DB Start
-      await initDB();
-      renderDashboard();
-      renderSchedule();
-      renderModules();
-      renderFiles();
-      renderFinances();
-      renderReminders();
-      updateNotifStatusUI();
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-      lucide.createIcons();
+    // Event bindings
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
     });
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileMenu);
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileMenu);
+    document.getElementById('notifQuickBtn').addEventListener('click', () => switchTab('notifications'));
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState(); applyTheme();
+    });
+    document.getElementById('semestersInput').addEventListener('input', e => {
+      state.semesters = Math.max(0, Math.min(8, Number(e.target.value) || 0));
+      saveState(); renderAll();
+    });
+    document.getElementById('scheduleSearch').addEventListener('input', renderSchedule);
+    document.getElementById('scheduleFilter').addEventListener('change', renderSchedule);
+
+    document.getElementById('resetCalcBtn').addEventListener('click', () => {
+      if (!confirm('Alle Haken und Status im Rechner wirklich zurücksetzen?')) return;
+      state.items = structuredClone(defaultState.items);
+      state.semesters = defaultState.semesters;
+      document.getElementById('semestersInput').value = state.semesters;
+      saveState(); renderAll();
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ totals: computeTotals(), state }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'mba-dpm-cp-kosten.json'; a.click();
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = [['Code', 'Bezeichnung', 'CP', 'Kosten_EUR', 'Aktiv', 'Status']];
+      for (const i of CALC_ITEMS) {
+        const e = state.items[i.id] || { checked: false, status: 'open' };
+        rows.push([i.code, `"${i.name}"`, i.cp, i.cost, e.checked, e.status]);
+      }
+      const blob = new Blob([rows.map(r => r.join(';')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'mba-dpm-cp-kosten.csv'; a.click();
+    });
+
+    // File module dropdown
+    const modSelect = document.getElementById('fileModuleSelect');
+    ['Allgemein', 'CP-Delta', 'F1–F6', 'K1–K3', 'PS Individuale', 'Masterarbeit'].forEach(m => {
+      const opt = document.createElement('option'); opt.value = m; opt.textContent = m; modSelect.appendChild(opt);
+    });
+    document.getElementById('fileInput').addEventListener('change', e => addFiles(e.target.files));
+
+    // Notifications
+    document.getElementById('requestNotifBtn').addEventListener('click', async () => {
+      if (!('Notification' in window)) return alert('Browser unterstützt keine Benachrichtigungen.');
+      const res = await Notification.requestPermission();
+      alert(`Status: ${res}`);
+    });
+    document.getElementById('testNotifBtn').addEventListener('click', () => {
+      const entry = { id: 'n_' + Date.now(), title: 'Test-Erinnerung MBA DPM', body: 'Dein Studien-Guide erinnert dich pünktlich.', time: new Date().toLocaleTimeString('de-DE'), read: false };
+      state.notifications.unshift(entry);
+      saveState(); renderNav(); renderNotifications();
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(entry.title, { body: entry.body });
+      }
+    });
+
+    // Init
+    applyTheme();
+    document.getElementById('semestersInput').value = state.semesters;
+    updateCountdown();
+    switchTab(state.activeTab || 'dashboard');
+    renderAll();
+    initDb();
   </script>
 </body>
 </html>
